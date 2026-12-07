@@ -1,17 +1,17 @@
 import re
-from typing import Dict
+from typing import Dict, Tuple
 
 
 class Scenario:
-    coordinates: (int, int) = None
+    coordinates: Tuple[int, int] | None = None
 
     def __init__(self, scenario_id):
         self.scenario_id = scenario_id
 
-    def resolve(self, all_scenarios: Dict[str, 'Scenario']) -> (int, int):
+    def resolve(self, all_scenarios: Dict[str, 'Scenario']) -> Tuple[int, int] | None:
         if self.coordinates:
             return self.coordinates
-
+        return None
 
 class IsAtScenario(Scenario):
 
@@ -28,7 +28,7 @@ class IsFromScenario(Scenario):
         self.diff_y = diff_y
         self.target = target
 
-    def resolve(self, all_scenarios: Dict[str, Scenario]) -> (int, int):
+    def resolve(self, all_scenarios: Dict[str, Scenario]) -> Tuple[int, int]:
         if self.coordinates:
             return self.coordinates
 
@@ -44,7 +44,7 @@ class IsBetweenScenario(Scenario):
         self.target_a = target_a
         self.target_b = target_b
 
-    def resolve(self, all_scenarios: Dict[str, Scenario]) -> (int, int):
+    def resolve(self, all_scenarios: Dict[str, Scenario]) -> Tuple[int, int]:
         if self.coordinates:
             return self.coordinates
 
@@ -74,7 +74,7 @@ if __name__ == '__main__':
     with open('input.txt', 'r') as reader:
         input_file = reader.readlines()
 
-    data: [str, Scenario] = {}
+    data: Dict[str, Scenario] = {}
 
     for scenario_line in input_file:
         scenario = find_scenario(scenario_line)
